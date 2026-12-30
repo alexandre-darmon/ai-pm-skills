@@ -25,7 +25,7 @@ STAGES = [
     ("Prove", "To sponsor and regulator", ["assistant-kpis-cost-per-outcome", "ai-roi-quantification", "ai-act-classification",
                                            "model-card-ai-registry", "ai-incident-playbook", "ai-adoption-plan"]),
 ]
-TAGLINE = "Evals as evidence for AI PMs who build, in regulated companies."
+TAGLINE = "Decide what to build. Check that it works. Ship it."
 W, MARGIN, GAP = 1280, 56, 24
 COL = (W - 2 * MARGIN - (len(STAGES) - 1) * GAP) / len(STAGES)
 
