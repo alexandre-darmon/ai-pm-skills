@@ -1,16 +1,16 @@
 <p align="center"><img src="assets/banner.svg" alt="AI PM Skills: Specify, Build, Evaluate, Prove" width="100%"></p>
 
-<p align="center"><b>Evals as evidence.</b> 29 Agent Skills for AI product managers in regulated companies: prove an AI feature works, what each correct answer costs, and what the regulator will ask for.</p>
+<p align="center"><b>For AI Product Managers: 29 tested skills to decide what to build, check that it works, and ship it.</b></p>
 
-<p align="center">By <a href="#author">Alex Darmon</a> · <a href="https://aiunmagic.com">aiunmagic.com</a></p>
+The same three questions come back on AI projects.
 
-In a bank or an insurer, "is it good enough?" is not a feeling. Three readers ask for proof:
+*Is this idea worth it? Is it good enough? Can we ship it?*
 
-| Reader | Asks | Answered by |
-| --- | --- | --- |
-| The user, and the team that serves them | Does it give correct answers on the questions people really ask? | `error-analysis`, `build-evals`, `llm-judge-calibration`, `production-evals-monitoring` |
-| The sponsor | What does one correct answer cost, and is it worth it? | `assistant-kpis-cost-per-outcome`, `ai-roi-quantification`, `model-selection` |
-| The regulator, the auditor, counsel | Were the bars set before testing? Are the test data representative? Is performance watched after release? | `ai-act-classification`, `model-card-ai-registry`, `production-evals-monitoring` |
+I am an AI and data product manager in banking and retail. On internal assistants, chat-with-your-data products and agents, I had to redo the same analyses and the same actions, again and again.
+
+So I turned them into skills: methods that are easy to repeat, and easy to hand over to another AI Product Manager. That is why I created this repository.
+
+Claude Code, or another AI tool, loads the right one when your request matches. Start with the question you have today.
 
 ## Quick start
 
@@ -21,19 +21,7 @@ claude plugin install ai-pm-skills@ai-pm-skills     # all 29, in Claude Code
 
 Then describe your problem: the right skill loads on its own. Another tool? See [Install](#install).
 
-## See the difference
-
-> The risk committee signed a 97% threshold for the riskiest of our four queues. The new prompt got 147 of 150 claims right on it (98%). Can I tell them it's a go?
-
-| | Model alone | With `build-evals` |
-| --- | --- | --- |
-| **Verdict** | Not a clean yes: 150 claims are too few | Not a clean go: the bar is not demonstrated |
-| **What to do on Thursday** | Test more first, or go live with spot-checks and a rollback trigger | Ship the three other queues; the risky one goes live behind human review |
-| **Who carries the risk** | Not said | The committee, in writing, if it accepts the score as it is |
-
-The model alone sees the problem; the skill turns it into a decision. [Three examples, with the full answers](examples/README.md).
-
-## What you can do with it
+## Which skill for which question
 
 <p align="center"><img src="assets/lifecycle.svg" alt="Four blocks in a loop, Specify, Build, Evaluate and Prove, with their skills, marked tested or draft" width="100%"></p>
 
@@ -52,11 +40,24 @@ The model alone sees the problem; the skill turns it into a decision. [Three exa
 | Show the comex whether the assistant helps, and what a correct answer costs | `/ai-pm-skills:assistant-kpis-cost-per-outcome` | Prove |
 | Classify a use case under the EU AI Act and list the evidence it asks for | `/ai-pm-skills:ai-act-classification` | Prove |
 
-Three ways in:
+### Three paths to follow
 
-- **An idea:** `ai-opportunity-assessment` → `ai-feasibility-spike` → `llm-feature-prd`.
-- **Is it good enough?** `trace-review-tool` → `error-analysis` → `build-evals` → `llm-judge-calibration`.
-- **Ship it:** `prototype-handover` → `release-to-production` → `model-card-ai-registry`.
+Each skill also works alone. Together, they take you from the question to the decision.
+
+**1. I have an idea**
+
+`ai-opportunity-assessment` → `ai-feasibility-spike` → `llm-feature-prd`<br>
+Decide if it deserves AI, test it on the real model, then write the PRD.
+
+**2. Is it good enough?**
+
+`trace-review-tool` → `error-analysis` → `build-evals` → `llm-judge-calibration`<br>
+Read real answers, count what fails, set the bar, then check that the judge can be trusted.
+
+**3. Ship it**
+
+`prototype-handover` → `release-to-production` → `model-card-ai-registry`<br>
+Decide what the prototype becomes, release it step by step, then keep the record an auditor will ask for.
 
 ## Do the skills help?
 
@@ -173,6 +174,7 @@ copilot plugin install ai-pm-skills@ai-pm-skills
 
 ## Go further
 
+- [Before and after](examples/README.md): three requests, answered with and without a skill.
 - [The method](docs/method.md): what sets the skills apart, who does what, whose work they build on.
 - [How a skill is evaluated](docs/evaluation.md) and [per-skill numbers](skill-eval-gains.md).
 - [Contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md).
@@ -181,7 +183,7 @@ copilot plugin install ai-pm-skills@ai-pm-skills
 
 ## Author
 
-Alex Darmon, AI and data product manager in banking and retail, with an analytics and observability background. The skills come from client missions on internal assistants, chat-with-your-data products and agents; client data never leaves the client. Writing at [aiunmagic.com](https://aiunmagic.com).
+Alex Darmon, AI and data product manager in banking and retail, with an analytics and observability background. The skills come from client missions on internal assistants, chat-with-your-data products and agents; client data never leaves the client.
 
 ## License
 
