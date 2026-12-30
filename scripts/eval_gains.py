@@ -263,11 +263,10 @@ Gains in points. Brackets: 95% interval over cases (see below).
     readme = root / "README.md"
     if readme.is_file() and "<!-- gains:start -->" in readme.read_text():
         head, rest = readme.read_text().split("<!-- gains:start -->", 1)
-        note = (f"<sub>{model} answers each case {'/'.join(map(str, runs))} times per arm. **Regex graders** check that the answer contains what the skill asks for; "
-                "the skills' author wrote them, so they favour the skill. The **blind judges** score general quality without knowing the arm; "
-                "Claude Opus is from the same family as the model that answers, GPT-6.1 Sol and Jev are from other vendors, and none checks legal correctness. "
-                "\"Current runs\": the judge graded the runs recorded for each skill's present text. "
-                "Gain in points: the score with the skill minus the score alone. 95% intervals, the template-only control and the partial judges are in the per-skill numbers. [How the skills are tested](docs/testing-approach.md) · [per-skill numbers](skill-eval-gains.md).</sub>")
+        note = (f"<sub>{model} answers each case {'/'.join(map(str, runs))} times. **Regex graders** check what the skill asks for, and were written by the skills' author. "
+                "The **judges** grade overall quality without knowing which answers used the skill: Opus is from the same family as the model that answers, "
+                "GPT-6.1 Sol and Jev are from other vendors, and none checks legal correctness. "
+                "[How the skills are tested](docs/testing-approach.md) · [per-skill numbers and intervals](skill-eval-gains.md).</sub>")
         readme.write_text(f"{head}<!-- gains:start -->\n{readme_table}\n\n{note}\n<!-- gains:end -->{rest.split('<!-- gains:end -->', 1)[1]}")
     return out
 

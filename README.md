@@ -1,23 +1,10 @@
 <p align="center"><img src="assets/banner.svg" alt="AI PM Skills: Specify, Build, Evaluate, Prove" width="100%"></p>
 
-<p align="center"><b>Evals as evidence.</b> Agent Skills that help AI product managers build to learn, then prove a feature works, what each correct answer costs, and what the regulator will ask for. Every skill is scored with and without it, and by blind judges from three vendors; a few also against their own output template. All of it is published, including where the gain is small.</p>
+<p align="center"><b>Evals as evidence.</b> 29 Agent Skills for AI product managers in regulated companies: prove an AI feature works, what each correct answer costs, and what the regulator will ask for.</p>
 
-<!-- gains:start -->
-| Test | Model alone | With the skill | Gain |
-| --- | --- | --- | --- |
-| Regex graders, 29 skills | 39% | **97%** | +58 |
-| Claude Opus 5.5, 29 skills, current runs | 70% | 85% | +15 |
-| GPT-6.1 Sol, 29 skills, current runs | 63% | 72% | +9 |
-| Jev 1.14, 29 skills, current runs | 80% | 90% | +10 |
-| Red lines held (the one thing the answer must never do) | 71% | **100%** | |
-| Stays silent on near-miss requests | — | **100%** | |
+<p align="center">By <a href="#author">Alex Darmon</a> · <a href="https://aiunmagic.com">aiunmagic.com</a></p>
 
-<sub>Sonnet 5.5 answers each case 3 times per arm. **Regex graders** check that the answer contains what the skill asks for; the skills' author wrote them, so they favour the skill. The **blind judges** score general quality without knowing the arm; Claude Opus is from the same family as the model that answers, GPT-6.1 Sol and Jev are from other vendors, and none checks legal correctness. "Current runs": the judge graded the runs recorded for each skill's present text. Gain in points: the score with the skill minus the score alone. 95% intervals, the template-only control and the partial judges are in the per-skill numbers. [How the skills are tested](docs/testing-approach.md) · [per-skill numbers](skill-eval-gains.md).</sub>
-<!-- gains:end -->
-
-## Why evals as evidence?
-
-In a bank or an insurer, "is it good enough?" is not a feeling. Three readers ask for proof, and each asks a different question:
+In a bank or an insurer, "is it good enough?" is not a feeling. Three readers ask for proof:
 
 | Reader | Asks | Answered by |
 | --- | --- | --- |
@@ -25,34 +12,18 @@ In a bank or an insurer, "is it good enough?" is not a feeling. Three readers as
 | The sponsor | What does one correct answer cost, and is it worth it? | `assistant-kpis-cost-per-outcome`, `ai-roi-quantification`, `model-selection` |
 | The regulator, the auditor, counsel | Were the bars set before testing? Are the test data representative? Is performance watched after release? | `ai-act-classification`, `model-card-ai-registry`, `production-evals-monitoring` |
 
-Engineering courses teach how to build evals. These skills encode the decisions around them, the way a PM has to take them in a regulated company: read real outputs before choosing metrics, validate a judge with TPR and TNR rather than raw agreement, give every score its number of cases and its interval, set thresholds per class before the run, gate an agent on pass^k, and turn the AI Act articles that ask for testing and monitoring (arts. 9, 10, 15, 17, 26, 72, 73) into a checklist for counsel, never a verdict. The frame fits on one page: [evals as evidence](foundations/evals-as-evidence.md); the numbers behind it on another: [eval statistics](foundations/eval-statistics.md).
+## Quick start
 
-What makes it different:
+```bash
+claude plugin marketplace add alexandre-darmon/ai-pm-skills
+claude plugin install ai-pm-skills@ai-pm-skills     # all 29, in Claude Code
+```
 
-1. **Evaluation is the spine.** Thirteen of the 29 skills evaluate: error analysis, judge validation, synthetic data, agents, retrieval, attacks, whole conversations, vendors, release and production monitoring.
-2. **Built for a PM who builds.** The Build block covers what a PM makes with a coding agent to get evidence (a feasibility spike, a prompt with its red-team set, an agent's tools, a trace review app) and the handover of that prototype into a bank's IT estate, where engineers own production.
-3. **Tested, and the unfavourable results stay visible.** A skill that does not beat the model alone by at least 10 points stays in `drafts/`. The table above also shows blind judges from three vendors; the [per-skill numbers](skill-eval-gains.md) add 95% intervals and, for a few skills, the skill's own output template as a control. [How a skill is evaluated](docs/evaluation.md).
-4. **One AI Act skill, wired to the evidence.** `ai-act-classification` names the role, the risk category and the obligations, then maps each testing or monitoring duty to the eval artefact that answers it.
-5. **No free-floating numbers.** Every gain traces to volume × quality × unit value − costs ([ROI model](foundations/roi-model.md)), and every autonomy step to the [ladder](foundations/autonomy-ladder.md) (L0 to L5).
+Then describe your problem: the right skill loads on its own. Another tool? See [Install](#install).
 
-## Four blocks, one loop
+## What you can do with it
 
 <p align="center"><img src="assets/lifecycle.svg" alt="Four blocks in a loop, Specify, Build, Evaluate and Prove, with their skills, marked tested or draft" width="100%"></p>
-
-| Block | What it answers | You | The coding agent | AI engineers |
-| --- | --- | --- | --- | --- |
-| **Specify** | Should we use AI, what must it do, what does "correct" mean? | decide and sign the bar per class | drafts the PRD from your notes | review feasibility |
-| **Build** | Can the model do it, at what cost per correct answer, and what does the prototype become? | set the question, the cases, the appetite and the kill date | writes the spike, the review app, the scripts; another session reviews them | own production code: integration, access, secrets, logging, hosting |
-| **Evaluate** | Does it work, before and after release, with an interval on every score? | label, set thresholds before the run, read the failures | runs the suite and the scripts | run the pipeline and the monitoring |
-| **Prove** | What does a correct answer cost, and what will the regulator ask for? | take the evidence to the sponsor and counsel | assembles the record | keep the logs the record cites |
-
-**AI Builder**, as used here: a PM who builds prototypes, eval tooling and evidence with a coding agent; engineers build to earn, and own production. Build to learn is framed on one page: [build to learn](foundations/build-to-learn.md). Production failures and incidents come back as regression cases and new requirements, which is why the blocks form a loop.
-
-Three ways in:
-
-- **An idea:** `ai-opportunity-assessment` → `ai-feasibility-spike` → `llm-feature-prd`.
-- **Is it good enough?** `trace-review-tool` → `error-analysis` → `build-evals` → `llm-judge-calibration`.
-- **Ship it:** `prototype-handover` → `release-to-production` → `model-card-ai-registry`.
 
 | You need to… | Run | Block |
 | --- | --- | --- |
@@ -69,164 +40,35 @@ Three ways in:
 | Show the comex whether the assistant helps, and what a correct answer costs | `/ai-pm-skills:assistant-kpis-cost-per-outcome` | Prove |
 | Classify a use case under the EU AI Act and list the evidence it asks for | `/ai-pm-skills:ai-act-classification` | Prove |
 
-You rarely need the command: skills load on their own when the request matches. The full list is in the [catalog](#catalog).
+Three ways in:
 
-**Looking for discovery, roadmaps or positioning?** Not here on purpose: they read the same with or without AI, and Teresa Torres, Marty Cagan or [pm-skills](https://github.com/phuryn/pm-skills) already cover them. **Looking for how to build an eval harness?** Hamel Husain and Shreya Shankar's [evals course and skills](https://github.com/ai-evals-course/evals-skills) are the engineering reference; this repo is the decision side and credits them.
+- **An idea:** `ai-opportunity-assessment` → `ai-feasibility-spike` → `llm-feature-prd`.
+- **Is it good enough?** `trace-review-tool` → `error-analysis` → `build-evals` → `llm-judge-calibration`.
+- **Ship it:** `prototype-handover` → `release-to-production` → `model-card-ai-registry`.
 
-## How well the skills work
+## Do the skills help?
 
-<p align="center"><img src="assets/evals.svg" alt="Per catalog skill: regex score of the model alone and with the skill" width="100%"></p>
+Each skill runs on the same cases with and without it, and enters the catalog only if it clears its bar, holds every red line and beats the model alone by at least 10 points. Small gains are published too.
 
-- **Every skill is scored twice on the same cases**, with and without it, three runs per case. It enters the catalog only if it clears its threshold in every case, holds every red line in every run, and beats the model alone by at least 10 points. The numbers shown are those of its last recorded run, kept pass or fail with a log of every run; the validator fails the build if a catalog skill's text or cases changed since that run, so no number here describes a text that is not the one you install.
-- **The right skill fires when all 29 are installed.** A routing suite of 58 requests aimed at the known collision zones (spike vs opportunity vs model choice, eval set vs release, handover vs model card vs AI Act, attack campaign vs guardrails vs agent tests, whole conversations vs single answers, and out-of-scope requests) picked the expected skill, or none, in 172 of 174 runs on 2026-11-12; the 2 misses fired no skill at all ([results](routing/results-2026-11-12b.md)). The requests were written by the repo's author, so this rules out collisions on known pairs, not on every phrasing. A free lexical check (`scripts/routing_check.py`) guards the same cases on every push.
-- **Two ways of scoring, side by side**, in the table at the top: regex graders and blind judges (Claude, OpenAI's GPT, TypeSafe's Jev); for a few skills, the [per-skill numbers](skill-eval-gains.md) add the skill's own template as a control. The judges see a much smaller gain than the regexes; that is published, not hidden.
-- **What we fix when a run fails**: in the November 2026 runs, most failures were graders refusing correct wording, not weak skills. Every grader change is checked against the answers given without the skill, and real answers become fixtures. Two skills held the exact numbers their own cases asked for; they were rewritten. Details: [how the skills are tested](docs/testing-approach.md) and [per-skill numbers](skill-eval-gains.md).
+<!-- gains:start -->
+| Test | Model alone | With the skill | Gain |
+| --- | --- | --- | --- |
+| Regex graders, 29 skills | 39% | **97%** | +58 |
+| Claude Opus 5.5, 29 skills, current runs | 70% | 85% | +15 |
+| GPT-6.1 Sol, 29 skills, current runs | 63% | 72% | +9 |
+| Jev 1.14, 29 skills, current runs | 80% | 90% | +10 |
+| Red lines held (the one thing the answer must never do) | 71% | **100%** | |
+| Stays silent on near-miss requests | — | **100%** | |
 
-## Install
+<sub>Sonnet 5.5 answers each case 3 times. **Regex graders** check what the skill asks for, and were written by the skills' author. The **judges** grade overall quality without knowing which answers used the skill: Opus is from the same family as the model that answers, GPT-6.1 Sol and Jev are from other vendors, and none checks legal correctness. [How the skills are tested](docs/testing-approach.md) · [per-skill numbers and intervals](skill-eval-gains.md).</sub>
+<!-- gains:end -->
 
-Every skill follows the [Agent Skills](https://agentskills.io) standard, so any agent that reads `SKILL.md` folders can load it. The evals ran on Claude only: the numbers above do not carry over to other agents.
-
-**Fastest path, any agent** ([skills CLI](https://github.com/vercel-labs/skills), third-party):
-
-```bash
-npx skills add alexandre-darmon/ai-pm-skills     # pick skills and agents from a list
-```
-
-Or use your tool's own installer. Only the Claude Code and claude.ai routes were run on this repo; the others follow vendor docs. Details, scopes, updates and limits: [docs/install.md](docs/install.md).
-
-<details>
-<summary><b>Claude Code (recommended)</b></summary>
-
-```bash
-claude plugin marketplace add alexandre-darmon/ai-pm-skills
-claude plugin install ai-pm-skills@ai-pm-skills     # all 29
-claude plugin install build-evals@ai-pm-skills      # or one skill, by its name
-```
-
-In a session, type the same commands after `/plugin`. More: [docs/install.md#claude-code](docs/install.md#claude-code)
-
-</details>
-
-<details>
-<summary><b>claude.ai, the Claude apps, the Skills API</b></summary>
-
-Download a skill's zip from the [latest release](https://github.com/alexandre-darmon/ai-pm-skills/releases/latest) and upload it under Customize > Skills. One zip per skill. More: [docs/install.md#claude-apps](docs/install.md#claude-apps)
-
-</details>
-
-<details>
-<summary><b>OpenAI Codex</b></summary>
-
-```bash
-codex plugin marketplace add alexandre-darmon/ai-pm-skills
-codex plugin add ai-pm-skills@ai-pm-skills
-```
-
-Codex CLI 0.131 or later; installs all 29. Start a new session and invoke a skill with `$ai-pm-skills:build-evals` (or type `$` or `@` and pick it), or just describe the task. More: [docs/install.md#codex](docs/install.md#codex)
-
-</details>
-
-<details>
-<summary><b>Cursor</b></summary>
-
-```bash
-npx skills add alexandre-darmon/ai-pm-skills --skill '*' -a cursor -g
-```
-
-Installs all 29 into `~/.cursor/skills/` (use `--skill build-evals` for one); restart Cursor. More: [docs/install.md#cursor](docs/install.md#cursor)
-
-</details>
-
-<details>
-<summary><b>GitHub Copilot</b></summary>
-
-```bash
-copilot plugin marketplace add alexandre-darmon/ai-pm-skills
-copilot plugin install ai-pm-skills@ai-pm-skills
-```
-
-Copilot CLI, all 29 (or `build-evals@ai-pm-skills` for one). For VS Code and the cloud agent, use `gh skill`. More: [docs/install.md#github-copilot](docs/install.md#github-copilot)
-
-</details>
-
-<details>
-<summary><b>Gemini CLI</b></summary>
-
-```bash
-gemini extensions install https://github.com/alexandre-darmon/ai-pm-skills
-```
-
-Installs all 29 as an extension. For one skill: `gemini skills install https://github.com/alexandre-darmon/ai-pm-skills.git --path skills/build-evals`. More: [docs/install.md#gemini-cli](docs/install.md#gemini-cli)
-
-</details>
-
-<details>
-<summary><b>Google Antigravity</b></summary>
-
-```bash
-agy plugin install https://github.com/alexandre-darmon/ai-pm-skills
-```
-
-CLI, all 29; invoke a skill with `/build-evals`. For the IDE or one skill, copy the folder. More: [docs/install.md#antigravity](docs/install.md#antigravity)
-
-</details>
-
-<details>
-<summary><b>Windsurf (now Devin)</b></summary>
-
-```bash
-devin plugins install alexandre-darmon/ai-pm-skills
-```
-
-Devin CLI, after `devin auth login`; installs all 29. More: [docs/install.md#devin-and-windsurf](docs/install.md#devin-and-windsurf)
-
-</details>
-
-<details>
-<summary><b>Kiro</b></summary>
-
-```bash
-npx skills add alexandre-darmon/ai-pm-skills --skill '*' -a kiro-cli -g
-```
-
-Installs all 29 into `~/.kiro/skills/`, read by the IDE and the CLI (use `--skill build-evals` for one). More: [docs/install.md#kiro](docs/install.md#kiro)
-
-</details>
-
-<details>
-<summary><b>OpenCode</b></summary>
-
-```bash
-npx skills add alexandre-darmon/ai-pm-skills --skill '*' -a opencode -g
-```
-
-Installs all 29 into `~/.config/opencode/skills/` (use `--skill build-evals` for one). More: [docs/install.md#opencode](docs/install.md#opencode)
-
-</details>
-
-<details>
-<summary><b>Command Code</b></summary>
-
-```bash
-cmd skills add alexandre-darmon/ai-pm-skills -g
-```
-
-Pick skills from a list, for all your projects; `-s build-evals` installs one directly. More: [docs/install.md#command-code](docs/install.md#command-code)
-
-</details>
-
-<details>
-<summary><b>Other agents (Amp, Goose, Roo Code, Cline, ...)</b></summary>
-
-```bash
-npx skills add alexandre-darmon/ai-pm-skills --skill '*' -a <agent> -g
-```
-
-Name your agent with `-a` (for example `amp`, `goose`, `roo`); about 70 are supported. More: [docs/install.md#other-agents](docs/install.md#other-agents)
-
-</details>
+<p align="center"><img src="assets/evals.svg" alt="Per catalog skill: regex score of the model alone and with the skill, and the gains seen by three blind judges" width="100%"></p>
 
 ## Catalog
+
+<details>
+<summary><b>All 29 skills</b></summary>
 
 <!-- catalog:start -->
 29 skills in four blocks, hard cap 30. Each one owns its triggers: no two skills compete for the same request, and the validator flags descriptions that overlap. **Available** skills are in `skills/`: their last recorded run (three runs per case, on today's text and cases) passes, the validator checks it on every push, and they install from the marketplace. **Drafts** are written and pass the free checks, not yet the paid runs.
@@ -266,38 +108,64 @@ Name your agent with `-a` (for example `amp`, `goose`, `roo`); about 70 are supp
 | [`ai-adoption-plan`](skills/ai-adoption-plan/SKILL.md) | Prove | Adoption proven on correct outcomes, over-trust measured, training by role, AI Act art. 4 evidence. |
 <!-- catalog:end -->
 
-> **Not legal advice.** Skills marked `legal: true` (`ai-act-classification`, `ai-vendor-evaluation`, `model-card-ai-registry`, `production-evals-monitoring`, `ai-incident-playbook`) produce classifications, checklists and questions for counsel, never a conformity verdict.
+</details>
 
-## Contributing a skill
+> **Not legal advice.** Six skills touch the law (`ai-act-classification`, `ai-vendor-evaluation`, `model-card-ai-registry`, `production-evals-monitoring`, `ai-incident-playbook`, `prototype-handover`). They produce classifications, checklists and questions for counsel, never a conformity verdict.
+
+## Install
+
+Every skill follows the [Agent Skills](https://agentskills.io) standard. The evals ran on Claude only, and only the Claude Code and claude.ai routes were tested on this repo; the others follow vendor docs. Single skills, updates, pinning and limits: [docs/install.md](docs/install.md).
+
+<details>
+<summary><b>claude.ai and the Claude apps</b></summary>
+
+Download a skill's zip from the [latest release](https://github.com/alexandre-darmon/ai-pm-skills/releases/latest) and upload it under Customize > Skills. One zip per skill.
+
+</details>
+
+<details>
+<summary><b>OpenAI Codex</b></summary>
 
 ```bash
-cp -r templates/skill drafts/<your-skill-name>
-pip install pyyaml   # node is needed too; Python 3.10 or later
-python3 scripts/validate_skills.py
+codex plugin marketplace add alexandre-darmon/ai-pm-skills
+codex plugin add ai-pm-skills@ai-pm-skills
 ```
 
-The validator checks the frontmatter, the fixed body headings and the eval cases (PRD §7.2 and §11.1), and tests the graders for free against a good and a bad answer per case. [docs/evaluation.md](docs/evaluation.md) explains the whole evaluation process with diagrams. CI runs it on every push and pull request. To score a skill (paid, uses your Claude credentials):
+</details>
+
+<details>
+<summary><b>GitHub Copilot</b></summary>
 
 ```bash
-claude plugin eval drafts/<your-skill-name> --runs 1
+copilot plugin marketplace add alexandre-darmon/ai-pm-skills
+copilot plugin install ai-pm-skills@ai-pm-skills
 ```
 
-After a recorded run lands in `baselines/`, refresh the numbers above and [skill-eval-gains.md](skill-eval-gains.md):
+</details>
 
-```bash
-python3 scripts/eval_gains.py
-python3 scripts/readme_catalog.py
-```
+<details>
+<summary><b>Cursor, Gemini CLI, Antigravity, Devin, Kiro, OpenCode, Command Code and others</b></summary>
 
-## Built on the work of
+| Tool | Command |
+| --- | --- |
+| Cursor | `npx skills add alexandre-darmon/ai-pm-skills --skill '*' -a cursor -g` |
+| Gemini CLI | `gemini extensions install https://github.com/alexandre-darmon/ai-pm-skills` |
+| Google Antigravity | `agy plugin install https://github.com/alexandre-darmon/ai-pm-skills` |
+| Windsurf (now Devin) | `devin plugins install alexandre-darmon/ai-pm-skills` |
+| Kiro | `npx skills add alexandre-darmon/ai-pm-skills --skill '*' -a kiro-cli -g` |
+| OpenCode | `npx skills add alexandre-darmon/ai-pm-skills --skill '*' -a opencode -g` |
+| Command Code | `cmd skills add alexandre-darmon/ai-pm-skills -g` |
+| Any other agent | `npx skills add alexandre-darmon/ai-pm-skills` and pick from the list |
 
-The skills cite these works by idea, in their own words ([full register](foundations/sources.md)):
+</details>
 
-- **Evaluation.** Hamel Husain and Shreya Shankar, [*AI Evals for Engineers and PMs*](https://maven.com/parlance-labs/evals) and their evals FAQ on [hamel.dev](https://hamel.dev) · Shankar et al., [*Who Validates the Validators?*](https://arxiv.org/abs/2404.12272) · Zheng et al., [*Judging LLM-as-a-Judge*](https://arxiv.org/abs/2306.05685) · Eugene Yan, [*Evaluating the Effectiveness of LLM-Evaluators*](https://eugeneyan.com/writing/llm-evaluators/) · Evan Miller, [*Adding Error Bars to Evals*](https://arxiv.org/abs/2411.00640) · Anthropic, [*Demystifying evals for AI agents*](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) · Yao et al., [*τ-bench*](https://arxiv.org/abs/2406.12045) · Es et al., [*RAGAS*](https://arxiv.org/abs/2309.15217) · Manning, Raghavan, Schütze, [*Introduction to Information Retrieval*](https://nlp.stanford.edu/IR-book/)
-- **Statistics.** Wilson (1927) and the rule of three · Rogan and Gladen (1978) on correcting a rate with a test's errors · Cohen's kappa (1960) · Efron and Tibshirani, *An Introduction to the Bootstrap* · Montgomery, *Introduction to Statistical Quality Control* · Kohavi, Tang, Xu, [*Trustworthy Online Controlled Experiments*](https://experimentguide.com)
-- **Product.** Marty Cagan, [*Inspired*](https://svpg.com) · Teresa Torres, [*Continuous Discovery Habits*](https://www.producttalk.org) · Rob Fitzpatrick, [*The Mom Test*](https://www.momtestbook.com)
-- **AI engineering and operations.** Anthropic, [*Building effective agents*](https://www.anthropic.com/engineering/building-effective-agents) · OWASP, [*Top 10 for LLM Applications*](https://genai.owasp.org/llm-top-10/) · Mitchell et al., [*Model Cards for Model Reporting*](https://arxiv.org/abs/1810.03993) · [OpenTelemetry GenAI conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) · Beyer et al., [*Site Reliability Engineering*](https://sre.google/sre-book/table-of-contents/) · Microsoft, [*Guidelines for Human-AI Interaction*](https://www.microsoft.com/en-us/haxtoolkit/) · Google, [*People + AI Guidebook*](https://pair.withgoogle.com/guidebook/)
-- **Regulation.** [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) as amended by Regulation (EU) 2026/1744 · [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj) · [DORA](https://eur-lex.europa.eu/eli/reg/2022/2554/oj) · EN 18286 (quality management for the AI Act)
+## Go further
+
+- [The method](docs/method.md): what sets the skills apart, who does what, whose work they build on.
+- [How a skill is evaluated](docs/evaluation.md) and [per-skill numbers](skill-eval-gains.md).
+- [Contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md).
+
+**Looking for discovery, roadmaps or positioning?** Not here on purpose: they read the same with or without AI, and Teresa Torres, Marty Cagan or [pm-skills](https://github.com/phuryn/pm-skills) already cover them. **Looking for how to build an eval harness?** Hamel Husain and Shreya Shankar's [evals course and skills](https://github.com/ai-evals-course/evals-skills) are the engineering reference; this repo is the decision side and credits them.
 
 ## Author
 
@@ -305,4 +173,4 @@ Alex Darmon, AI and data product manager in banking and retail, with an analytic
 
 ## License
 
-Code (`scripts/`, `.github/`, `.claude-plugin/`) is MIT. Skills, foundations and docs are [CC BY 4.0](LICENSE-CC-BY-4.0): reuse and adapt them, with credit. See [LICENSE](LICENSE).
+Code is [MIT](LICENSE); skills, foundations and docs are [CC BY 4.0](LICENSE-CC-BY-4.0): reuse and adapt them, with credit.
