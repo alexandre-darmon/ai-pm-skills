@@ -7,7 +7,7 @@ Each release lists what changed for someone who installs the skills.
 ## Unreleased
 
 - **Before and after**: [examples/](examples/README.md) compares three requests answered by the model alone and with a skill, with the full answers in separate files.
-- README opens on why this repository exists and shows three paths through the skills.
+- README opens on why this repository exists and shows three paths through the skills; the banner carries the same promise.
 - Shorter README; the reasoning and credits move to [docs/method.md](docs/method.md).
 
 ## v1.4.1 (2026-12-01)
