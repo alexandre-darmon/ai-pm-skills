@@ -14,6 +14,7 @@ skill-eval-gains.md # without / template only / with, by regex and blind judge, 
 .claude-plugin/     # marketplace.json only (a root plugin.json makes installed plugins fail to load): plugin 1 bundles skills/, then one plugin per skill
 .codex-plugin/, .agents/plugins/, gemini-extension.json, .antigravity-plugin/  # other agents' manifests (docs/install.md): same version as the Claude marketplace, skills from skills/ only; the validator checks them
 assets/             # README images (SVG)
+examples/           # before / after: three requests with and without a skill; full answers in examples/answers/
 foundations/        # shared backbones: evals as evidence, build to learn, eval statistics, autonomy ladder, ROI model, eval conventions, sources (read before writing a skill)
 docs/evaluation.md  # the evaluation process with diagrams: update it when the eval rules change
 ```

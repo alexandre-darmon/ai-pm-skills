@@ -4,6 +4,11 @@ Each release lists what changed for someone who installs the skills.
 
 **Version numbers.** Major (2.0): a skill is removed or renamed, or an output template changes shape, so installs or downstream documents can break. Minor (1.2): a skill is added, or a skill gains a method step. Patch (1.1.1): wording, graders, docs, manifests. The release version is the same in every manifest; each skill also has its own version in `metadata.version`. Per-skill versions live in each `SKILL.md` (`metadata.version`); eval records and their history are in [`baselines/`](baselines/).
 
+## Unreleased
+
+- **Before and after**: [examples/](examples/README.md) compares three requests answered by the model alone and with a skill, with the full answers in separate files and a short extract in the README.
+- Shorter README; the reasoning and credits move to [docs/method.md](docs/method.md).
+
 ## v1.4.1 (2026-12-01)
 
 Graders only: the 29 skills you download are the same as in v1.4.0. Release notes: [docs/releases/v1.4.1.md](docs/releases/v1.4.1.md).

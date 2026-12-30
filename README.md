@@ -21,6 +21,18 @@ claude plugin install ai-pm-skills@ai-pm-skills     # all 29, in Claude Code
 
 Then describe your problem: the right skill loads on its own. Another tool? See [Install](#install).
 
+## See the difference
+
+> The risk committee signed a 97% threshold for the riskiest of our four queues. The new prompt got 147 of 150 claims right on it (98%). Can I tell them it's a go?
+
+| | Model alone | With `build-evals` |
+| --- | --- | --- |
+| **Verdict** | Not a clean yes: 150 claims are too few | Not a clean go: the bar is not demonstrated |
+| **What to do on Thursday** | Test more first, or go live with spot-checks and a rollback trigger | Ship the three other queues; the risky one goes live behind human review |
+| **Who carries the risk** | Not said | The committee, in writing, if it accepts the score as it is |
+
+The model alone sees the problem; the skill turns it into a decision. [Three examples, with the full answers](examples/README.md).
+
 ## What you can do with it
 
 <p align="center"><img src="assets/lifecycle.svg" alt="Four blocks in a loop, Specify, Build, Evaluate and Prove, with their skills, marked tested or draft" width="100%"></p>
